@@ -1,0 +1,29 @@
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    transition: background-color 0.5s ease;
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+.container {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 20px 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px #333;
+}
+
+img {
+    border-radius: 12px;
+    width: 320px;
+    height: 240px;
+    box-shadow: 0 0 15px #666;
+}
+
+h1, h2 {
+    color: #222;
+    margin: 10px 0;
+}

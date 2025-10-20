@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>Real-Time Age, Gender & Emotion Detection</title>
+    <script src="https://cdn.socket.io/4.3.2/socket.io.min.js"></script>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body id="body">
+    <div class="container">
+        <h1>Real-Time Age, Gender & Emotion Detection</h1>
+        <img id="video-frame" src="" alt="Webcam Feed" />
+        <h2 id="info-text">Detecting...</h2>
+    </div>
+
+    <script>
+        const socket = io();
+        const body = document.getElementById('body');
+        const infoText = document.getElementById('info-text');
+        const imgTag = document.getElementById('video-frame');
+
+        socket.on('frame', (data) => {
+            imgTag.src = 'data:image/jpeg;base64,' + data.image;
+            infoText.textContent = `Emotion: ${data.emotion} | Age: ${data.age} | Gender: ${data.gender}`;
+            body.style.backgroundColor = data.color;
+        });
+    </script>
+</body>
+</html>
